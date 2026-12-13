@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NOVA STORE — Tienda Online</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--nav:#131921;--subnav:#232f3e;--acc:#ff9900;--green:#059669;--pp:#0070ba;--txt:#0f172a;--sub:#64748b;--borde:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
+.promo-bar{background:#0f172a;color:#e2e8f0;text-align:center;font-size:11px;padding:6px 12px;font-weight:600;letter-spacing:.3px}
+.promo-bar span{color:var(--acc)}
+header{background:var(--nav);color:#fff;position:sticky;top:0;z-index:40;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.top-main{max-width:1320px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+@media(min-width:768px){.top-main{padding:14px 28px;flex-wrap:nowrap}}
+.brand{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:900;letter-spacing:-.5px;color:#fff;text-decoration:none;flex-shrink:0}
+.brand-box{background:var(--acc);color:#131921;padding:3px 8px;border-radius:6px;font-size:15px}
+.search-wrap{flex:1;display:flex;min-width:220px;order:3;width:100%}
+@media(min-width:768px){.search-wrap{order:2;width:auto}}
+.search-wrap input{flex:1;padding:10px 14px;border:0;border-radius:8px 0 0 8px;font-size:14px;outline:none;color:#0f172a;background:#fff}
+.search-btn{background:var(--acc);color:#131921;border:0;padding:0 16px;border-radius:0 8px 8px 0;font-weight:800;cursor:pointer;font-size:14px}
+.top-actions{display:flex;align-items:center;gap:8px;margin-left:auto;order:2;flex-wrap:wrap}
+@media(min-width:768px){.top-actions{order:3}}
+.nav-btn{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18);padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.nav-btn:hover{background:rgba(255,255,255,.2)}
+.nav-btn.primary{background:var(--acc);color:#131921;border-color:var(--acc)}
+.cart-pill{background:#fff;color:#131921;border:0;padding:8px 14px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.cart-badge{background:var(--acc);color:#131921;padding:1px 7px;border-radius:10px;font-size:12px}
+.cat-strip{background:var(--subnav);border-top:1px solid rgba(255,255,255,.08)}
+.cat-inner{max-width:1320px;margin:0 auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.cat-inner::-webkit-scrollbar{display:none}
+@media(min-width:768px){.cat-inner{padding:0 28px}}
+.cat-link{background:0;border:0;border-bottom:3px solid transparent;color:#cbd5e1;padding:11px 14px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.15s}
+.cat-link:hover{color:#fff}
+.cat-link.act{color:#fff;border-bottom-color:var(--acc);font-weight:800}
+.main-wrap{max-width:1320px;margin:0 auto;padding:20px 16px 50px}
+@media(min-width:768px){.main-wrap{padding:24px 28px 60px}}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.sec-head h2{font-size:18px;font-weight:800;color:#0f172a}
+.sec-head span{font-size:12px;color:var(--sub);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
+.card{background:var(--card);border:1px solid var(--borde);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 10px 25px rgba(15,23,42,.08);transform:translateY(-3px)}
+.foto{position:relative;aspect-ratio:1/1;background:#f8fafc;overflow:hidden;cursor:pointer;border-bottom:1px solid var(--borde)}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.cat-tag{position:absolute;top:10px;left:10px;background:rgba(19,25,33,.85);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px}
+.fotos-count{position:absolute;bottom:8px;right:8px;background:rgba(15,23,42,.82);color:#fff;font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px}
+.agotado-tag{position:absolute;inset:0;background:rgba(255,255,255,.82);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#dc2626;letter-spacing:1px}
+.card-mini-strip{display:flex;gap:5px;padding:7px 10px 0;overflow-x:auto;scrollbar-width:none}
+.card-mini-strip::-webkit-scrollbar{display:none}
+.c-mini{width:34px;height:34px;object-fit:cover;border-radius:5px;border:2px solid #e2e8f0;cursor:pointer;flex-shrink:0;opacity:.75}
+.c-mini.act,.c-mini:hover{border-color:var(--acc);opacity:1}
+.body-card{padding:11px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.row-tit{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.tit{font-size:14px;font-weight:700;color:#0f172a;line-height:1.3;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.precio{font-size:18px;font-weight:900;color:#0f172a}
+.envio-ok{font-size:11px;color:var(--green);font-weight:700}
+.desc{font-size:12px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;margin-bottom:4px}
+.btn-add-cart{width:100%;margin-top:auto;padding:10px;border-radius:8px;background:var(--acc);color:#131921;border:0;font-weight:800;font-size:13px;cursor:pointer;transition:.15s}
+.btn-add-cart:hover{filter:brightness(.95)}
+.btn-add-cart:disabled{background:#e2e8f0;color:#94a3b8;cursor:not-allowed}
+#btnAbrirAdd, .admin-only { display: none; }
+body.es-admin #btnAbrirAdd,
+body.es-admin .admin-only { display: inline-flex; }
+
+.ico-btn{background:#f1f5f9;border:1px solid var(--borde);color:#334155;cursor:pointer;font-size:13px;padding:4px 6px;border-radius:6px}
+.ico-btn:hover{background:#e2e8f0}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.65);display:none;justify-content:center;align-items:center;padding:14px;z-index:70;backdrop-filter:blur(3px);overflow-y:auto}
+.box{background:#fff;border:1px solid var(--borde);padding:22px;border-radius:14px;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+.box h3{margin-bottom:12px;font-size:18px;color:#0f172a}
+.box p{font-size:12px;color:var(--sub);margin-bottom:12px;line-height:1.4}
+.box label{display:block;font-size:12px;color:#334155;margin-bottom:5px;font-weight:700}
+.box input,.box select,.box textarea{width:100%;padding:10px 12px;margin-bottom:12px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;color:#0f172a;font-size:14px;outline:none;font-family:inherit}
+.box textarea{resize:vertical;min-height:72px}
+.preview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:200px;overflow-y:auto;margin-bottom:12px;padding:6px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px}
+.prev-item{position:relative;aspect-ratio:1/1;border-radius:6px;overflow:hidden;border:2px solid #cbd5e1;cursor:pointer}
+.prev-item.es-portada{border-color:var(--green)}
+.prev-item img{width:100%;height:100%;object-fit:cover}
+.portada-tag{position:absolute;bottom:0;left:0;right:0;background:rgba(5,150,105,.92);color:#fff;font-size:9px;font-weight:800;text-align:center;padding:2px 0}
+.prev-del{position:absolute;top:2px;right:2px;background:rgba(220,38,38,.9);color:#fff;border:0;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:800;cursor:pointer}
+.gal-main{position:relative;width:100%;height:290px;background:#f8fafc;border-radius:10px;overflow:hidden;border:1px solid #e2e8f0;margin-bottom:8px;display:flex;align-items:center;justify-content:center}
+.gal-main img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.gal-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(15,23,42,.75);color:#fff;border:0;width:34px;height:34px;border-radius:50%;font-size:18px;font-weight:800;cursor:pointer;z-index:2}
+.gal-nav.izq{left:8px}
+.gal-nav.der{right:8px}
+.btn-expand-img{position:absolute;bottom:8px;right:8px;background:rgba(15,23,42,.82);color:#fff;border:0;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;z-index:2}
+.btn-expand-img:hover{background:#0f172a}
+.gal-thumbs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 8px;margin-bottom:12px;scroll-behavior:smooth}
+.gal-thumb{width:68px;height:68px;object-fit:cover;border-radius:8px;cursor:pointer;border:2.5px solid #cbd5e1;flex-shrink:0;opacity:.75;transition:.15s}
+.gal-thumb:hover,.gal-thumb.act{border-color:var(--acc);opacity:1;transform:scale(1.04)}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;flex-direction:column;justify-content:center;align-items:center;z-index:120;padding:16px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:85vh;object-fit:contain;border-radius:8px;user-select:none}
+.lb-close{position:fixed;top:14px;right:16px;background:rgba(255,255,255,.16);color:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:20px;font-weight:800;cursor:pointer;z-index:130}
+.lb-close:hover{background:rgba(255,255,255,.28)}
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.16);color:#fff;border:0;width:46px;height:46px;border-radius:50%;font-size:24px;font-weight:800;cursor:pointer;z-index:130}
+.lb-nav:hover{background:rgba(255,255,255,.28)}
+.lb-nav.izq{left:14px}
+.lb-nav.der{right:14px}
+.lb-counter{position:fixed;bottom:16px;color:#e2e8f0;font-size:13px;font-weight:700;background:rgba(15,23,42,.75);padding:5px 12px;border-radius:20px}
+.box-btns{display:flex;gap:8px;margin-top:8px}
+.box-btns button{flex:1;padding:10px;border-radius:8px;font-weight:700;cursor:pointer;border:0;font-size:13px}
+.b-sec{background:#e2e8f0;color:#334155}
+.b-ok{background:var(--acc);color:#131921}
+.pay-methods{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.pay-methods button{width:100%;padding:12px;font-size:13px;font-weight:800;border-radius:8px;border:0;cursor:pointer}
+.btn-pp{background:var(--pp);color:#fff}
+.btn-card{background:#0f172a;color:#fff}
+.btn-wa{background:var(--green);color:#fff}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--borde);font-size:13px}
+.cart-thumb{width:48px;height:48px;object-fit:cover;border-radius:8px;border:1px solid var(--borde);flex-shrink:0}
+.cart-qty{display:flex;align-items:center;gap:6px}
+.q-btn{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;width:26px;height:26px;border-radius:6px;cursor:pointer;font-weight:800}
+.total-bar{display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:900;margin:14px 0;color:#0f172a}
+.vacio{grid-column:1/-1;text-align:center;color:var(--sub);padding:50px 10px;font-size:14px;background:#fff;border-radius:12px;border:1px dashed #cbd5e1}
+</style>
+</head>
+<body>
+
+<div class="promo-bar">💳 Paga seguro en Dólares con <span>PayPal</span>, <span>Tarjetas de Crédito/Débito</span> o <span>WhatsApp</span></div>
+
+<header>
+  <div class="top-main">
+    <a href="#" class="brand"><span class="brand-box">NOVA</span> STORE</a>
+
+    <div class="search-wrap">
+      <input type="search" id="inBuscar" placeholder="Buscar productos, marcas o artículos...">
+      <button type="button" class="search-btn" id="btnBuscar">Buscar</button>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" class="nav-btn admin-only" id="btnConfigPagos">💳 Pagos</button>
+      <button type="button" class="nav-btn" id="btnAdmin">🔑 Admin</button>
+      <button type="button" class="nav-btn primary" id="btnAbrirAdd">+ Publicar</button>
+      <button type="button" class="cart-pill" id="btnVerCart">🛒 Carrito <span class="cart-badge" id="cartCount">0</span></button>
+    </div>
+  </div>
+
+  <nav class="cat-strip">
+    <div class="cat-inner" id="tabs">
+      <button type="button" class="cat-link act" data-cat="Todos">Todos los productos</button>
+      <button type="button" class="cat-link" data-cat="Ropa">Ropa y Moda</button>
+      <button type="button" class="cat-link" data-cat="Calzado">Calzado</button>
+      <button type="button" class="cat-link" data-cat="Electrónica">Electrónica</button>
+      <button type="button" class="cat-link" data-cat="Accesorios">Accesorios</button>
+      <button type="button" class="cat-link" data-cat="Streaming / Digital">Digital y Streaming</button>
+      <button type="button" class="cat-link" data-cat="Otros">Hogar y Otros</button>
+    </div>
+  </nav>
+</header>
+
+<main class="main-wrap">
+  <div class="sec-head">
+    <h2 id="titSeccion">Todos los productos</h2>
+    <span id="lblContador">0 artículos</span>
+  </div>
+  <div class="grid" id="grid">
+    <div class="vacio">Cargando tienda...</div>
+  </div>
+</main>
+
+<div class="modal" id="modalAdmin">
+  <form class="box" id="formAdmin">
+    <h3>🔑 Panel de Propietario</h3>
+    <p>Ingresa tu correo autorizado para administrar los productos y precios de la tienda.</p>
+    <input type="email" id="inEmailAdmin" placeholder="tu-correo@gmail.com" required>
+    <div class="box-btns">
+      <button type="button" class="b-sec" id="btnCerrarAdmin">Cancelar</button>
+      <button type="submit" class="b-ok">Entrar</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal" id="modalPagos">
+  <form class="box" id="formPagos">
+    <h3>💳 Configurar Métodos de Cobro</h3>
+    <label>Correo o usuario de PayPal:</label>
+    <input type="text" id="inPaypalUser" placeholder="edensosa84@gmail.com" required>
+    <label>Enlace directo de pago con Tarjeta (opcional):</label>
+    <input type="url" id="inTarjetaLink" placeholder="https://...">
+    <label>WhatsApp para pedidos y comprobantes:</label>
+    <input type="tel" id="inNumWa" placeholder="18495875118" required>
+    <div class="box-btns">
+      <button type="button" class="b-sec" id="btnCerrarPagos">Cancelar</button>
+      <button type="submit" class="b-ok">Guardar Cobros</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal" id="modalProd">
+  <form class="box" id="formProd">
+    <h3 id="titModalProd">Publicar Nuevo Artículo</h3>
+    <label>Nombre del artículo:</label>
+    <input type="text" id="inNombre" placeholder="Ej. Audífonos Inalámbricos Pro" required>
+    <label>Precio (US$ Dólares):</label>
+    <input type="number" id="inPrecio" placeholder="Ej. 25.00" min="0.01" step="any" required>
+    <label>Categoría:</label>
+    <select id="inCat">
+      <option value="Ropa">Ropa y Moda</option>
+      <option value="Calzado">Calzado</option>
+      <option value="Electrónica">Electrónica</option>
+      <option value="Accesorios">Accesorios</option>
+      <option value="Streaming / Digital">Digital y Streaming</option>
+      <option value="Otros">Hogar y Otros</option>
+    </select>
+    <label>Disponibilidad:</label>
+    <select id="inEstado">
+      <option value="disponible">✅ Disponible en stock</option>
+      <option value="agotado">❌ Agotado</option>
+    </select>
+    <label>Descripción del producto:</label>
+    <textarea id="inDesc" placeholder="Detalles, tallas, colores, garantía..." required></textarea>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <label style="margin:0">Imágenes (sin límite, toca una para portada):</label>
+      <span id="lblTotalFotosForm" style="font-size:11px;font-weight:800;color:#059669">0 fotos</span>
+    </div>
+    <input type="file" id="inFileFoto" accept="image/*" multiple style="display:none">
+    <button type="button" class="b-sec" id="btnAgregarMasFotos" style="width:100%;padding:10px;border-radius:8px;font-weight:700;cursor:pointer;border:1px dashed #94a3b8;margin-bottom:10px">📷 Seleccionar / Agregar imágenes (+)</button>
+    <div class="preview-grid" id="previewGrid" style="display:none"></div>
+    <div class="box-btns">
+      <button type="button" class="b-sec" id="btnCerrarProd">Cancelar</button>
+      <button type="submit" class="b-ok" id="btnGuardarProd">Publicar</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal" id="modalDet">
+  <div class="box">
+    <div class="gal-main">
+      <button type="button" class="gal-nav izq" id="btnGalIzq">‹</button>
+      <img id="detFoto" src="" alt="">
+      <button type="button" class="gal-nav der" id="btnGalDer">›</button>
+      <button type="button" class="btn-expand-img" id="btnPantallaCompleta">⛶ Pantalla completa</button>
+    </div>
+    <div class="gal-thumbs" id="galThumbs"></div>
+    <span id="detCat" style="font-size:11px;background:#f1f5f9;color:#334155;padding:3px 9px;border-radius:6px;font-weight:700"></span>
+    <h3 id="detNom" style="margin:8px 0 4px"></h3>
+    <div id="detPrec" class="precio" style="font-size:20px;margin-bottom:8px"></div>
+    <p id="detDesc" style="font-size:13px;color:#475569;line-height:1.5;margin-bottom:16px;white-space:pre-line"></p>
+    <div class="box-btns">
+      <button type="button" class="b-sec" id="btnCerrarDet">Cerrar</button>
+      <button type="button" class="b-ok" id="btnDetAdd">🛒 Agregar al carrito</button>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightboxVisor">
+  <button type="button" class="lb-close" id="btnCerrarLb" title="Cerrar">✕</button>
+  <button type="button" class="lb-nav izq" id="btnLbIzq" title="Anterior">‹</button>
+  <img id="lbImg" src="" alt="Vista en pantalla completa">
+  <button type="button" class="lb-nav der" id="btnLbDer" title="Siguiente">›</button>
+  <div class="lb-counter" id="lbContador">1 / 1</div>
+</div>
+
+<div class="modal" id="modalCart">
+  <div class="box">
+    <h3>🛒 Carrito de Compras</h3>
+    <div id="listaCart"></div>
+    <div class="total-bar">
+      <span>Total:</span>
+      <span id="totalCart">US$ 0.00</span>
+    </div>
+    <label>Tu nombre y teléfono de contacto:</label>
+    <input type="text" id="inClienteNom" placeholder="Ej. Ana García - 809-555-0000">
+    <label>Selecciona cómo deseas pagar:</label>
+    <div class="pay-methods">
+      <button type="button" class="btn-pp" id="btnPagarPaypal">🅿️ Pagar con PayPal</button>
+      <button type="button" class="btn-card" id="btnPagarTarjeta">💳 Pagar con Tarjeta Crédito / Débito</button>
+      <button type="button" class="btn-wa" id="btnPedirWa">📲 Confirmar Pedido por WhatsApp</button>
+    </div>
+    <div class="box-btns" style="margin-top:10px">
+      <button type="button" class="b-sec" id="btnCerrarCart">Seguir comprando</button>
+    </div>
+  </div>
+</div>
+<script type="module">
+const ADMIN_EMAIL = "edensosa84@gmail.com";
+const MI_WHATSAPP = "18495875118";
+const FB_URL = "https://chat-clase-f7b1a-default-rtdb" + ".firebaseio.com";
+const CLOUD_NAME = "b1x2v83x";
+const UPLOAD_PRESET = "chat_clase";
+
+const cdn = "https://www.gstatic" + ".com/firebasejs/10.12.2/";
+const { initializeApp } = await import(cdn + "firebase-app.js");
+const { getDatabase, ref, push, update, remove, set, onValue } = await import(cdn + "firebase-database.js");
+
+const app = initializeApp({ databaseURL: FB_URL });
+const db = getDatabase(app);
+const prodRef = ref(db, "streammarket_productos");
+const pagosRef = ref(db, "streammarket_pagos");
+
+let productos = new Array();
+let carrito = JSON.parse(localStorage.getItem("novastore_carrito") || "{}");
+let configPagos = { paypal: "edensosa84@gmail.com", tarjeta: "", whatsapp: MI_WHATSAPP };
+let catActual = "Todos";
+let textoBusqueda = "";
+let editandoId = null;
+let listaFotosForm = new Array();
+
+onValue(pagosRef, (snap) => {
+  if (snap.val()) configPagos = { ...configPagos, ...snap.val() };
+  if (!configPagos.whatsapp || configPagos.whatsapp === "18090000000") configPagos.whatsapp = MI_WHATSAPP;
+});
+
+function esAdminActivo() {
+  return (localStorage.getItem("streammarket_admin") || "").toLowerCase() === ADMIN_EMAIL;
+}
+
+function actualizarUIAdmin() {
+  const activo = esAdminActivo();
+  document.body.classList.toggle("es-admin", activo);
+  document.getElementById("btnAdmin").textContent = activo ? "Salir Admin" : "🔑 Admin";
+  pintarProductos();
+}
+
+const modalAdmin = document.getElementById("modalAdmin");
+document.getElementById("btnAdmin").onclick = () => {
+  if (esAdminActivo()) {
+    localStorage.removeItem("streammarket_admin");
+    actualizarUIAdmin();
+  } else {
+    document.getElementById("inEmailAdmin").value = "";
+    modalAdmin.style.display = "flex";
+  }
+};
+document.getElementById("btnCerrarAdmin").onclick = () => (modalAdmin.style.display = "none");
+
+document.getElementById("formAdmin").onsubmit = (e) => {
+  e.preventDefault();
+  const correo = document.getElementById("inEmailAdmin").value.trim().toLowerCase();
+  if (correo === ADMIN_EMAIL) {
+    localStorage.setItem("streammarket_admin", correo);
+    modalAdmin.style.display = "none";
+    actualizarUIAdmin();
+  } else {
+    alert("Correo no autorizado.");
+  }
+};
+
+const modalPagos = document.getElementById("modalPagos");
+document.getElementById("btnConfigPagos").onclick = () => {
+  if (!esAdminActivo()) return;
+  document.getElementById("inPaypalUser").value = configPagos.paypal || "edensosa84@gmail.com";
+  document.getElementById("inTarjetaLink").value = configPagos.tarjeta || "";
+  document.getElementById("inNumWa").value = configPagos.whatsapp || MI_WHATSAPP;
+  modalPagos.style.display = "flex";
+};
+document.getElementById("btnCerrarPagos").onclick = () => (modalPagos.style.display = "none");
+
+document.getElementById("formPagos").onsubmit = async (e) => {
+  e.preventDefault();
+  if (!esAdminActivo()) return;
+  const paypal = document.getElementById("inPaypalUser").value.trim().replace(/^@/, "");
+  const tarjeta = document.getElementById("inTarjetaLink").value.trim();
+  const whatsapp = document.getElementById("inNumWa").value.replace(/\D/g, "") || MI_WHATSAPP;
+
+  await set(pagosRef, { paypal, tarjeta, whatsapp });
+  modalPagos.style.display = "none";
+  alert("Métodos de cobro guardados.");
+};
+
+const formatoPrecio = (n) => "US$ " + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+onValue(prodRef, (snap) => {
+  const data = snap.val();
+  productos = data ? Object.entries(data) : new Array();
+  pintarProductos();
+  actualizarContadorCarrito();
+}, () => {
+  document.getElementById("grid").innerHTML = `<div class="vacio">⚠️ Error de conexión con Firebase.</div>`;
+});
+
+const modalDet = document.getElementById("modalDet");
+const lightboxVisor = document.getElementById("lightboxVisor");
+const lbImg = document.getElementById("lbImg");
+const lbContador = document.getElementById("lbContador");
+document.getElementById("btnCerrarDet").onclick = () => (modalDet.style.display = "none");
+
+let galFotosActual = new Array();
+let galIndex = 0;
+
+function sincronizarLightbox() {
+  if (!galFotosActual.length) return;
+  lbImg.src = galFotosActual.at(galIndex);
+  lbContador.textContent = `${galIndex + 1} / ${galFotosActual.length}`;
+  const mostrarNav = galFotosActual.length > 1 ? "block" : "none";
+  document.getElementById("btnLbIzq").style.display = mostrarNav;
+  document.getElementById("btnLbDer").style.display = mostrarNav;
+}
+
+function mostrarFotoGaleria(idx) {
+  if (!galFotosActual.length) return;
+  galIndex = (idx + galFotosActual.length) % galFotosActual.length;
+  document.getElementById("detFoto").src = galFotosActual.at(galIndex);
+  document.getElementById("galThumbs").querySelectorAll(".gal-thumb").forEach((img, i) => {
+    img.classList.toggle("act", i === galIndex);
+  });
+  if (lightboxVisor.classList.contains("open")) sincronizarLightbox();
+}
+
+function abrirPantallaCompleta() {
+  if (!galFotosActual.length) return;
+  sincronizarLightbox();
+  lightboxVisor.classList.add("open");
+  if (lightboxVisor.requestFullscreen) lightboxVisor.requestFullscreen().catch(() => {});
+}
+
+function cerrarPantallaCompleta() {
+  lightboxVisor.classList.remove("open");
+  if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+}
+
+document.getElementById("btnGalIzq").onclick = () => mostrarFotoGaleria(galIndex - 1);
+document.getElementById("btnGalDer").onclick = () => mostrarFotoGaleria(galIndex + 1);
+document.getElementById("btnPantallaCompleta").onclick = abrirPantallaCompleta;
+document.getElementById("detFoto").onclick = abrirPantallaCompleta;
+document.getElementById("btnCerrarLb").onclick = cerrarPantallaCompleta;
+document.getElementById("btnLbIzq").onclick = () => mostrarFotoGaleria(galIndex - 1);
+document.getElementById("btnLbDer").onclick = () => mostrarFotoGaleria(galIndex + 1);
+
+document.addEventListener("keydown", (e) => {
+  if (!lightboxVisor.classList.contains("open")) return;
+  if (e.key === "Escape") cerrarPantallaCompleta();
+  if (e.key === "ArrowLeft") mostrarFotoGaleria(galIndex - 1);
+  if (e.key === "ArrowRight") mostrarFotoGaleria(galIndex + 1);
+});
+function abrirDetalle(id, p) {
+  galFotosActual = Array.isArray(p.imgs) && p.imgs.length ? p.imgs : (p.img ? [p.img] : new Array());
+  galIndex = 0;
+
+  const thumbs = document.getElementById("galThumbs");
+  thumbs.innerHTML = "";
+  galFotosActual.forEach((url, i) => {
+    const t = document.createElement("img");
+    t.src = url;
+    t.className = "gal-thumb" + (i === 0 ? " act" : "");
+    t.onclick = () => mostrarFotoGaleria(i);
+    thumbs.appendChild(t);
+  });
+
+  const navBtns = galFotosActual.length > 1 ? "block" : "none";
+  document.getElementById("btnGalIzq").style.display = navBtns;
+  document.getElementById("btnGalDer").style.display = navBtns;
+  thumbs.style.display = galFotosActual.length > 1 ? "flex" : "none";
+  mostrarFotoGaleria(0);
+
+  document.getElementById("detCat").textContent = p.cat;
+  document.getElementById("detNom").textContent = p.nombre;
+  document.getElementById("detPrec").textContent = formatoPrecio(p.precio);
+  document.getElementById("detDesc").textContent = p.desc || "";
+
+  const btnDetAdd = document.getElementById("btnDetAdd");
+  const agotado = p.estado === "agotado";
+  btnDetAdd.disabled = agotado;
+  btnDetAdd.textContent = agotado ? "❌ Agotado" : "🛒 Agregar al carrito";
+  btnDetAdd.onclick = () => {
+    agregarAlCarrito(id);
+    modalDet.style.display = "none";
+  };
+  modalDet.style.display = "flex";
+}
+
+function pintarProductos() {
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  const admin = esAdminActivo();
+
+  const filtrados = productos.filter(par => {
+    const p = par.at(1);
+    const okCat = catActual === "Todos" || p.cat === catActual;
+    const okTxt = !textoBusqueda || (p.nombre || "").toLowerCase().includes(textoBusqueda) || (p.desc || "").toLowerCase().includes(textoBusqueda);
+    return okCat && okTxt;
+  });
+
+  document.getElementById("lblContador").textContent = `${filtrados.length} ${filtrados.length === 1 ? "artículo" : "artículos"}`;
+
+  if (!filtrados.length) {
+    grid.innerHTML = `<div class="vacio">No hay productos disponibles en esta sección.</div>`;
+    return;
+  }
+
+  filtrados.forEach(par => {
+    const id = par.at(0);
+    const p = par.at(1);
+    const agotado = p.estado === "agotado";
+    const todasFotos = Array.isArray(p.imgs) && p.imgs.length ? p.imgs : (p.img ? [p.img] : new Array());
+    const portada = todasFotos.at(0) || "";
+
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const adminBtns = admin
+      ? `<div style="display:flex;gap:4px;flex-shrink:0"><button type="button" class="ico-btn btn-edit" title="Editar">✏️</button><button type="button" class="ico-btn btn-del" title="Eliminar">🗑️</button></div>`
+      : "";
+
+    const miniStripHTML = todasFotos.length > 1
+      ? `<div class="card-mini-strip">${todasFotos.slice(0, 6).map((u, idx) => `<img src="${u}" class="c-mini ${idx === 0 ? "act" : ""}" data-u="${u}" loading="lazy">`).join("")}</div>`
+      : "";
+
+    card.innerHTML = `
+      <div class="foto">
+        <span class="cat-tag">${p.cat}</span>
+        ${todasFotos.length > 1 ? `<span class="fotos-count">📷 ${todasFotos.length}</span>` : ""}
+        ${agotado ? `<div class="agotado-tag">AGOTADO</div>` : ""}
+        <img class="main-card-img" src="${portada}" alt="${p.nombre}" loading="lazy">
+      </div>
+      ${miniStripHTML}
+      <div class="body-card">
+        <div class="row-tit">
+          <div class="tit" title="${p.nombre}">${p.nombre}</div>
+          ${adminBtns}
+        </div>
+        <div class="precio">${formatoPrecio(p.precio)}</div>
+        <div class="envio-ok">✓ Pago con PayPal o Tarjeta</div>
+        <div class="desc">${p.desc || ""}</div>
+        <button type="button" class="btn-add-cart" ${agotado ? "disabled" : ""}>
+          ${agotado ? "Agotado" : "🛒 Agregar al carrito"}
+        </button>
+      </div>
+    `;
+
+    const mainImg = card.querySelector(".main-card-img");
+    card.querySelectorAll(".c-mini").forEach(m => {
+      m.onclick = (e) => {
+        e.stopPropagation();
+        mainImg.src = m.dataset.u;
+        card.querySelectorAll(".c-mini").forEach(x => x.classList.remove("act"));
+        m.classList.add("act");
+      };
+    });
+
+    card.querySelector(".foto").onclick = () => abrirDetalle(id, p);
+    card.querySelector(".tit").onclick = () => abrirDetalle(id, p);
+    card.querySelector(".btn-add-cart").onclick = () => agregarAlCarrito(id);
+
+    const editBtn = card.querySelector(".btn-edit");
+    if (editBtn) editBtn.onclick = (e) => { e.stopPropagation(); abrirModalEditar(id, p); };
+
+    const delBtn = card.querySelector(".btn-del");
+    if (delBtn) delBtn.onclick = (e) => {
+      e.stopPropagation();
+      if (confirm(`¿Eliminar "${p.nombre}" de la tienda?`)) remove(ref(db, `streammarket_productos/${id}`));
+    };
+
+    grid.appendChild(card);
+  });
+}
+
+document.querySelectorAll(".cat-link").forEach(t => {
+  t.onclick = () => {
+    document.querySelectorAll(".cat-link").forEach(x => x.classList.remove("act"));
+    t.classList.add("act");
+    catActual = t.dataset.cat;
+    document.getElementById("titSeccion").textContent = t.textContent;
+    pintarProductos();
+  };
+});
+
+document.getElementById("inBuscar").oninput = (e) => {
+  textoBusqueda = e.target.value.trim().toLowerCase();
+  pintarProductos();
+};
+document.getElementById("btnBuscar").onclick = () => pintarProductos();
+
+async function subirFoto(archivo) {
+  const fd = new FormData();
+  fd.append("file", archivo);
+  fd.append("upload_preset", UPLOAD_PRESET);
+  const host = "api.cloudinary" + ".com";
+  const res = await fetch(`https://${host}/v1_1/${CLOUD_NAME}/image/upload`, { method: "POST", body: fd });
+  const data = await res.json();
+  return data.secure_url || null;
+}
+
+const inFileFoto = document.getElementById("inFileFoto");
+const previewGrid = document.getElementById("previewGrid");
+const lblTotalFotosForm = document.getElementById("lblTotalFotosForm");
+
+function actualizarPrevisualizacionFotos() {
+  lblTotalFotosForm.textContent = `${listaFotosForm.length} ${listaFotosForm.length === 1 ? "foto" : "fotos"}`;
+  previewGrid.innerHTML = "";
+  if (!listaFotosForm.length) {
+    previewGrid.style.display = "none";
+    return;
+  }
+  previewGrid.style.display = "grid";
+
+  listaFotosForm.forEach((item, idx) => {
+    const box = document.createElement("div");
+    box.className = "prev-item" + (idx === 0 ? " es-portada" : "");
+    box.title = idx === 0 ? "Portada principal" : "Toca para poner como portada";
+    const src = typeof item === "string" ? item : URL.createObjectURL(item);
+
+    box.innerHTML = `
+      <img src="${src}" loading="lazy">
+      ${idx === 0 ? `<div class="portada-tag">⭐ PORTADA</div>` : ""}
+      <button type="button" class="prev-del" title="Quitar">✕</button>
+    `;
+
+    box.onclick = () => {
+      if (idx === 0) return;
+      const elegida = listaFotosForm.splice(idx, 1).at(0);
+      listaFotosForm.unshift(elegida);
+      actualizarPrevisualizacionFotos();
+    };
+
+    box.querySelector(".prev-del").onclick = (e) => {
+      e.stopPropagation();
+      listaFotosForm.splice(idx, 1);
+      actualizarPrevisualizacionFotos();
+    };
+    previewGrid.appendChild(box);
+  });
+}
+
+document.getElementById("btnAgregarMasFotos").onclick = () => inFileFoto.click();
+inFileFoto.onchange = () => {
+  const archivos = Array.from(inFileFoto.files || new Array());
+  archivos.forEach(f => listaFotosForm.push(f));
+  inFileFoto.value = "";
+  actualizarPrevisualizacionFotos();
+};
+const modalProd = document.getElementById("modalProd");
+document.getElementById("btnAbrirAdd").onclick = () => {
+  if (!esAdminActivo()) return;
+  editandoId = null;
+  listaFotosForm = new Array();
+  document.getElementById("formProd").reset();
+  document.getElementById("titModalProd").textContent = "Publicar Nuevo Artículo";
+  actualizarPrevisualizacionFotos();
+  modalProd.style.display = "flex";
+};
+
+function abrirModalEditar(id, p) {
+  if (!esAdminActivo()) return;
+  editandoId = id;
+  const existentes = Array.isArray(p.imgs) && p.imgs.length ? p.imgs : (p.img ? [p.img] : new Array());
+  listaFotosForm = existentes.slice();
+  document.getElementById("titModalProd").textContent = "✏️ Editar Artículo";
+  document.getElementById("inNombre").value = p.nombre || "";
+  document.getElementById("inPrecio").value = p.precio || "";
+  document.getElementById("inCat").value = p.cat || "Ropa";
+  document.getElementById("inEstado").value = p.estado || "disponible";
+  document.getElementById("inDesc").value = p.desc || "";
+  actualizarPrevisualizacionFotos();
+  modalProd.style.display = "flex";
+}
+
+document.getElementById("btnCerrarProd").onclick = () => { editandoId = null; modalProd.style.display = "none"; };
+
+document.getElementById("formProd").onsubmit = async (e) => {
+  e.preventDefault();
+  if (!esAdminActivo()) return alert("No autorizado.");
+  if (!listaFotosForm.length) return alert("Agrega al menos una imagen del artículo.");
+
+  const nombre = document.getElementById("inNombre").value.trim();
+  const precio = Number(document.getElementById("inPrecio").value);
+  const cat = document.getElementById("inCat").value;
+  const estado = document.getElementById("inEstado").value;
+  const desc = document.getElementById("inDesc").value.trim();
+  const btn = document.getElementById("btnGuardarProd");
+
+  btn.disabled = true;
+
+  try {
+    const urlsFinales = new Array();
+    const LOTE = 5;
+    for (let i = 0; i < listaFotosForm.length; i += LOTE) {
+      btn.textContent = `⏳ Subiendo ${Math.min(i + LOTE, listaFotosForm.length)} de ${listaFotosForm.length}...`;
+      const grupo = listaFotosForm.slice(i, i + LOTE);
+      const resultados = await Promise.all(grupo.map(item => typeof item === "string" ? Promise.resolve(item) : subirFoto(item)));
+      resultados.forEach(u => { if (u) urlsFinales.push(u); });
+    }
+
+    if (!urlsFinales.length) throw new Error("No se pudieron subir las imágenes.");
+
+    const payload = {
+      nombre,
+      precio,
+      cat,
+      estado,
+      desc,
+      img: urlsFinales.at(0),
+      imgs: urlsFinales
+    };
+
+    if (editandoId) {
+      await update(ref(db, `streammarket_productos/${editandoId}`), payload);
+    } else {
+      payload.ts = Date.now();
+      await push(prodRef, payload);
+    }
+
+    editandoId = null;
+    listaFotosForm = new Array();
+    e.target.reset();
+    actualizarPrevisualizacionFotos();
+    modalProd.style.display = "none";
+  } catch (err) {
+    alert("Error: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Publicar";
+  }
+};
+
+function guardarCarrito() {
+  localStorage.setItem("novastore_carrito", JSON.stringify(carrito));
+  actualizarContadorCarrito();
+}
+
+function actualizarContadorCarrito() {
+  const totalItems = Object.values(carrito).reduce((acc, q) => acc + Number(q || 0), 0);
+  document.getElementById("cartCount").textContent = totalItems;
+}
+
+function agregarAlCarrito(id) {
+  const actual = Number(Reflect.get(carrito, id) || 0);
+  Reflect.set(carrito, id, actual + 1);
+  guardarCarrito();
+}
+
+function cambiarCantidad(id, delta) {
+  const nuevo = Number(Reflect.get(carrito, id) || 0) + delta;
+  if (nuevo <= 0) Reflect.deleteProperty(carrito, id);
+  else Reflect.set(carrito, id, nuevo);
+  guardarCarrito();
+  renderCarrito();
+}
+
+function calcularResumenPedido() {
+  let total = 0;
+  const itemsLista = new Array();
+  Object.entries(carrito).forEach(([id, cant]) => {
+    const encontrado = productos.find(par => par.at(0) === id);
+    if (!encontrado) return;
+    const p = encontrado.at(1);
+    const sub = Number(p.precio) * Number(cant);
+    total += sub;
+    itemsLista.push(`• ${cant}x ${p.nombre} (${formatoPrecio(sub)})`);
+  });
+  return { total, itemsLista };
+}
+
+const modalCart = document.getElementById("modalCart");
+document.getElementById("btnVerCart").onclick = () => { renderCarrito(); modalCart.style.display = "flex"; };
+document.getElementById("btnCerrarCart").onclick = () => (modalCart.style.display = "none");
+
+function renderCarrito() {
+  const lista = document.getElementById("listaCart");
+  lista.innerHTML = "";
+  let total = 0;
+
+  const entries = Object.entries(carrito);
+  if (!entries.length) {
+    lista.innerHTML = `<div style="text-align:center;color:#64748b;padding:24px 0;font-size:13px">Tu carrito está vacío.</div>`;
+    document.getElementById("totalCart").textContent = "US$ 0.00";
+    return;
+  }
+
+  entries.forEach(([id, cant]) => {
+    const encontrado = productos.find(par => par.at(0) === id);
+    if (!encontrado) return;
+    const p = encontrado.at(1);
+    const subtotal = Number(p.precio) * Number(cant);
+    total += subtotal;
+
+    const portadaItem = (Array.isArray(p.imgs) && p.imgs.length ? p.imgs.at(0) : p.img) || "";
+    const row = document.createElement("div");
+    row.className = "cart-item";
+    row.innerHTML = `
+      <img src="${portadaItem}" class="cart-thumb" alt="${p.nombre}">
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.nombre}</div>
+        <div style="font-size:12px;color:#059669;font-weight:700">${formatoPrecio(subtotal)}</div>
+      </div>
+      <div class="cart-qty">
+        <button type="button" class="q-btn" data-d="-1">-</button>
+        <span style="font-weight:800;min-width:18px;text-align:center">${cant}</span>
+        <button type="button" class="q-btn" data-d="1">+</button>
+      </div>
+    `;
+    row.querySelectorAll(".q-btn").forEach(b => { b.onclick = () => cambiarCantidad(id, Number(b.dataset.d)); });
+    lista.appendChild(row);
+  });
+
+  document.getElementById("totalCart").textContent = formatoPrecio(total);
+}
+
+function enviarAvisoWhatsApp(metodo) {
+  const { total, itemsLista } = calcularResumenPedido();
+  if (!itemsLista.length) return;
+  const cliente = document.getElementById("inClienteNom").value.trim();
+  const lineas = new Array(
+    `🛍️ *Nuevo Pedido en NOVA STORE*`,
+    `*Método de pago:* ${metodo}`,
+    cliente ? `*Cliente:* ${cliente}` : "",
+    "",
+    ...itemsLista,
+    "",
+    `*Total:* ${formatoPrecio(total)}`
+  ).filter(Boolean);
+
+  const numWa = (configPagos.whatsapp && configPagos.whatsapp !== "18090000000") ? configPagos.whatsapp : MI_WHATSAPP;
+  const waBase = "https://wa.me" + "/";
+  window.open(`${waBase}${numWa}?text=${encodeURIComponent(lineas.join("\n"))}`, "_blank");
+}
+
+function abrirCheckoutPayPal(metodoTexto) {
+  const { total, itemsLista } = calcularResumenPedido();
+  if (!itemsLista.length) return alert("Agrega artículos al carrito primero.");
+
+  const totalUSD = Math.max(0.50, total).toFixed(2);
+  const correoCobro = (configPagos.paypal && configPagos.paypal.includes("@"))
+    ? configPagos.paypal
+    : "edensosa84@gmail.com";
+
+  const descripcionPedido = itemsLista.join(", ").slice(0, 120);
+  const ppCheckout = "https://www.paypal" + ".com/cgi-bin/webscr?cmd=_xclick"
+    + "&business=" + encodeURIComponent(correoCobro)
+    + "&item_name=" + encodeURIComponent("NOVA STORE: " + descripcionPedido)
+    + "&amount=" + encodeURIComponent(totalUSD)
+    + "&currency_code=USD";
+
+  window.open(ppCheckout, "_blank");
+  enviarAvisoWhatsApp(`${metodoTexto} — ${formatoPrecio(total)}`);
+}
+
+document.getElementById("btnPagarPaypal").onclick = () => abrirCheckoutPayPal("PayPal (edensosa84@gmail.com)");
+
+document.getElementById("btnPagarTarjeta").onclick = () => {
+  const { itemsLista } = calcularResumenPedido();
+  if (!itemsLista.length) return alert("Agrega artículos al carrito primero.");
+  if (configPagos.tarjeta) {
+    window.open(configPagos.tarjeta, "_blank");
+    enviarAvisoWhatsApp("Tarjeta Crédito / Débito");
+  } else {
+    abrirCheckoutPayPal("Tarjeta Crédito / Débito vía PayPal");
+  }
+};
+
+document.getElementById("btnPedirWa").onclick = () => {
+  const { itemsLista } = calcularResumenPedido();
+  if (!itemsLista.length) return alert("Agrega artículos al carrito primero.");
+  enviarAvisoWhatsApp("WhatsApp / Transferencia");
+};
+
+actualizarUIAdmin();
+actualizarContadorCarrito();
+</script>
+</body>
+</html>
